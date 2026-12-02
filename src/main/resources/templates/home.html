@@ -188,23 +188,18 @@
 
         /* PROFILE CARD */
 
-        .profile-card {
-
-            background: rgba(255,255,255,0.88);
-
-            border: 1px solid #f6d4e4;
-
-            border-radius: 24px;
-
-            overflow: hidden;
-
-            box-shadow:
-                0 10px 30px rgba(232, 63, 137, 0.08);
-
-            transition: 0.3s;
-
-            animation: cardAppear 0.7s ease both;
-        }
+.profile-card {
+    position: relative;
+    height: 430px;
+    background: #180016;
+    border: 1px solid #f6d4e4;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(232, 63, 137, 0.08);
+    transition: 0.3s;
+    animation: cardAppear 0.7s ease both;
+    cursor: pointer;
+}
 
         @keyframes cardAppear {
 
@@ -230,96 +225,106 @@
         /* IMAGE PLACEHOLDER */
 
         .profile-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #180016;
+    overflow: hidden;
+    z-index: 0;
+}
 
-            height: 245px;
+.profile-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
 
-            display: flex;
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
 
-            justify-content: center;
+.profile-image::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.85)
+    );
+    pointer-events: none;
+}
 
-            align-items: center;
+.online {
+    z-index: 3;
+}
 
-            background:
-                linear-gradient(
-                    135deg,
-                    #ffd6e8,
-                    #fff1f7
-                );
+.profile-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 17px;
+    z-index: 4;
+}
 
-            font-size: 80px;
+.profile-name {
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+}
 
-            position: relative;
-        }
-        
-        
-        .profile-image img {
-    	width: 100%;
-    	height: 100%;
-    	object-fit: cover;
-    	display: block;
-		}
+.profile-age {
+    color: white;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.profile-description {
+    color: white;
+    font-size: 13px;
+    margin-top: 7px;
+    min-height: auto;
+}
 
         .online {
+    z-index: 3;
+}
 
-            position: absolute;
+.profile-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    padding: 17px;
+}
 
-            top: 13px;
+.profile-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+}
 
-            right: 13px;
+.profile-age {
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    margin-left: 5px;
+}
 
-            padding: 5px 9px;
-
-            border-radius: 15px;
-
-            background: #fff;
-
-            color: #2e9b62;
-
-            font-size: 11px;
-
-            font-weight: 700;
-
-            box-shadow:
-                0 4px 12px rgba(0,0,0,0.08);
-        }
-
-        /* PROFILE DETAILS */
-
-        .profile-info {
-
-            padding: 17px;
-        }
-
-        .profile-name {
-
-            font-size: 20px;
-
-            font-weight: 800;
-
-            color: #3a2030;
-        }
-
-        .profile-age {
-
-            color: #a1778d;
-
-            font-size: 12px;
-
-            margin-left: 5px;
-        }
-
-        .profile-description {
-
-            margin-top: 7px;
-
-            color: #856579;
-
-            font-size: 13px;
-
-            line-height: 1.5;
-
-            min-height: 40px;
-        }
+.profile-description {
+    margin-top: 7px;
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: auto;
+}
 
         /* CHAT BUTTON */
 
@@ -1105,6 +1110,125 @@
 }
 
 
+/* =================================
+   DATEVIBE MESSAGE NOTIFICATIONS
+================================= */
+
+.dv-notification-container {
+    position: fixed;
+    top: 82px;
+    right: 16px;
+    width: min(360px, calc(100% - 32px));
+    z-index: 6000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.dv-notification-toast {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: rgba(255,255,255,0.97);
+    border: 1px solid #f3d6e4;
+    border-left: 5px solid #e83f89;
+    border-radius: 17px;
+    box-shadow: 0 10px 35px rgba(50,0,30,0.18);
+    cursor: pointer;
+    pointer-events: auto;
+    animation: dvNotificationIn 0.4s ease both;
+}
+
+.dv-notification-toast.leaving {
+    animation: dvNotificationOut 0.3s ease forwards;
+}
+
+.dv-notification-avatar {
+    width: 49px;
+    height: 49px;
+    min-width: 49px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffd0e4;
+}
+
+.dv-notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.dv-notification-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.dv-notification-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #e83f89;
+}
+
+.dv-notification-time {
+    font-size: 10px;
+    color: #999;
+}
+
+.dv-notification-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #3a2030;
+    margin-bottom: 3px;
+}
+
+.dv-notification-message {
+    font-size: 12px;
+    color: #856579;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.dv-notification-close {
+    border: none;
+    background: transparent;
+    color: #a1778d;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+@keyframes dvNotificationIn {
+    from {
+        opacity: 0;
+        transform: translateX(110%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes dvNotificationOut {
+    to {
+        opacity: 0;
+        transform: translateX(110%);
+    }
+}
+
+@media (max-width: 600px) {
+    .dv-notification-container {
+        top: 74px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+    }
+}
+
     </style>
 
 </head>
@@ -1131,7 +1255,30 @@
 
 </header>
 
+<!-- DATEVIBE MESSAGE POPUP -->
 
+<div id="dvNotificationContainer"
+     class="dv-notification-container"
+     aria-live="polite">
+</div>
+
+<!-- NOTIFICATION DATA FROM BACKEND -->
+
+<div id="dvWelcomeNotificationData"
+     hidden
+     th:if="${welcomeNotifications != null}">
+
+    <div th:each="notification : ${welcomeNotifications}"
+         class="dv-welcome-notification-data"
+
+         th:attr="
+         data-profile-id=${notification['profileId']},
+         data-name=${notification['name']},
+         data-message=${notification['message']},
+         data-image=${notification['image']}">
+    </div>
+
+</div>
 
 <main class="main">
 
@@ -1156,7 +1303,10 @@
     <section class="profiles" th:if="${profiles != null and !profiles.isEmpty()}">
 
     <article class="profile-card"
-             th:each="profile : ${profiles}">
+         th:each="profile : ${profiles}"
+         th:data-href="@{'/profile/' + ${profile.id}}"
+         role="link"
+         tabindex="0">
 
         <div class="profile-image">
 
@@ -1430,12 +1580,51 @@ async function loadHomeCoins() {
 loadHomeCoins();
 
 /* ================================= */
-/* RANDOM INCOMING AI VIDEO CALL */
+/* INCOMING CALL RINGING - MP3 */
 /* ================================= */
 
-let incomingCaller = null;
+const incomingRingtone = new Audio(
+    "/sounds/incoming-call.mp3"
+);
 
-let incomingCallTimer = null;
+incomingRingtone.loop = true;
+incomingRingtone.volume = 0.75;
+incomingRingtone.preload = "auto";
+
+/* START RINGING */
+
+async function startIncomingRinging() {
+
+    stopIncomingRinging();
+
+    try {
+
+        incomingRingtone.currentTime = 0;
+
+        await incomingRingtone.play();
+
+        console.log("Incoming ringtone started");
+
+    } catch (error) {
+
+        console.warn(
+            "Ringtone playback blocked:",
+            error
+        );
+
+    }
+}
+
+/* STOP RINGING */
+
+function stopIncomingRinging() {
+
+    incomingRingtone.pause();
+
+    incomingRingtone.currentTime = 0;
+
+    console.log("Incoming ringtone stopped");
+}
 
 
 /* START RANDOM CALL */
@@ -1571,153 +1760,31 @@ function showIncomingCall() {
 }
 
 
-/* ================================= */
-/* INCOMING CALL RINGING */
-/* ================================= */
 
-let ringingContext = null;
-let ringingTimer = null;
+/* UNLOCK MP3 AUDIO AFTER USER INTERACTION */
 
-
-/* START RINGING */
-
-function startIncomingRinging() {
-
-    stopIncomingRinging();
-
+async function unlockAudio() {
     try {
+        incomingRingtone.muted = true;
 
-        ringingContext =
-            new (window.AudioContext ||
-                 window.webkitAudioContext)();
+        await incomingRingtone.play();
 
-        const playRing = () => {
+        incomingRingtone.pause();
+        incomingRingtone.currentTime = 0;
 
-            if (!ringingContext) {
-                return;
-            }
+        incomingRingtone.muted = false;
 
-            const oscillator =
-                ringingContext.createOscillator();
-
-            const gain =
-                ringingContext.createGain();
-
-            oscillator.type = "sine";
-
-            oscillator.frequency.setValueAtTime(
-                880,
-                ringingContext.currentTime
-            );
-
-            oscillator.frequency.setValueAtTime(
-                660,
-                ringingContext.currentTime + 0.25
-            );
-
-            gain.gain.setValueAtTime(
-                0.0001,
-                ringingContext.currentTime
-            );
-
-            gain.gain.exponentialRampToValueAtTime(
-                0.25,
-                ringingContext.currentTime + 0.02
-            );
-
-            gain.gain.exponentialRampToValueAtTime(
-                0.0001,
-                ringingContext.currentTime + 0.5
-            );
-
-            oscillator.connect(gain);
-
-            gain.connect(
-                ringingContext.destination
-            );
-
-            oscillator.start();
-
-            oscillator.stop(
-                ringingContext.currentTime + 0.5
-            );
-        };
-
-
-        playRing();
-
-
-        ringingTimer =
-            setInterval(
-                playRing,
-                1200
-            );
+        console.log("MP3 ringtone unlocked");
 
     } catch (error) {
-
-        console.error(
-            "❌ Ringing error:",
-            error
-        );
-
+        console.warn("Audio unlock failed:", error);
     }
+
+    document.removeEventListener("click", unlockAudio);
 }
 
+document.addEventListener("click", unlockAudio, { once: true });
 
-/* STOP RINGING */
-
-function stopIncomingRinging() {
-
-    if (ringingTimer) {
-
-        clearInterval(ringingTimer);
-
-        ringingTimer = null;
-    }
-
-
-    if (ringingContext) {
-
-        ringingContext.close()
-            .catch(() => {});
-
-        ringingContext = null;
-    }
-}
-
-/* UNLOCK AUDIO AFTER USER INTERACTION */
-
-document.addEventListener(
-    "click",
-    async function unlockAudio() {
-
-        try {
-
-            const context =
-                new (window.AudioContext ||
-                     window.webkitAudioContext)();
-
-            await context.resume();
-
-            await context.close();
-
-        } catch (error) {
-
-            console.log(
-                "Audio unlock:",
-                error
-            );
-
-        }
-
-        document.removeEventListener(
-            "click",
-            unlockAudio
-        );
-
-    },
-    { once: true }
-);
 
 /* DECLINE */
 
@@ -2287,6 +2354,254 @@ async function acceptIncomingCall() {
 
 //START RANDOM INCOMING AI CALLS
 scheduleIncomingCall();
+
+document.querySelectorAll(".profile-card").forEach(card => {
+
+    card.addEventListener("click", function(event) {
+
+        // Allow existing links and buttons to work normally
+        if (event.target.closest("a, button")) {
+            return;
+        }
+
+        window.location.href = this.dataset.href;
+    });
+
+    // Keyboard accessibility
+    card.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            window.location.href = this.dataset.href;
+        }
+
+    });
+
+});
+
+//=================================
+//DATEVIBE ACTIVE USER HEARTBEAT
+//=================================
+
+let dateVibeHeartbeatTimer = null;
+let heartbeatInProgress = false;
+
+async function sendDateVibeHeartbeat() {
+
+ if (
+     document.visibilityState !== "visible" ||
+     heartbeatInProgress
+ ) {
+     return;
+ }
+
+ heartbeatInProgress = true;
+
+ try {
+
+     const response = await fetch("/api/user/heartbeat", {
+         method: "POST",
+         credentials: "same-origin"
+     });
+
+     if (!response.ok) {
+         console.warn("Heartbeat failed:", response.status);
+         return;
+     }
+
+     const data = await response.json();
+
+     if (!data.loggedIn && dateVibeHeartbeatTimer !== null) {
+
+         clearInterval(dateVibeHeartbeatTimer);
+         dateVibeHeartbeatTimer = null;
+
+     }
+
+ } catch (error) {
+
+     console.error("DateVibe heartbeat error:", error);
+
+ } finally {
+
+     heartbeatInProgress = false;
+
+ }
+}
+
+//Send heartbeat immediately
+sendDateVibeHeartbeat();
+
+//Repeat every 30 seconds
+dateVibeHeartbeatTimer = setInterval(
+ sendDateVibeHeartbeat,
+ 30000
+);
+
+//Update activity when the user returns to the page
+document.addEventListener("visibilitychange", function () {
+
+ if (document.visibilityState === "visible") {
+     sendDateVibeHeartbeat();
+ }
+
+});
+
+//=================================
+//DATEVIBE INCOMING MESSAGE POPUPS
+//=================================
+
+const notificationData =
+ document.querySelectorAll(
+     ".dv-welcome-notification-data"
+ );
+
+const notificationContainer =
+ document.getElementById(
+     "dvNotificationContainer"
+ );
+
+let notificationQueue = Array.from(notificationData);
+
+let notificationIndex = 0;
+let notificationTimer = null;
+
+function showNextNotification() {
+
+ if (
+     notificationIndex >= notificationQueue.length ||
+     !notificationContainer
+ ) {
+     return;
+ }
+
+ const item = notificationQueue[notificationIndex++];
+
+ const profileId = item.dataset.profileId;
+ const name = item.dataset.name || "AI Companion";
+ const message = item.dataset.message || "Sent you a message";
+ const image = item.dataset.image || "/static/images/logo.jpeg";
+
+ const toast = document.createElement("div");
+ toast.className = "dv-notification-toast";
+
+ const avatar = document.createElement("img");
+ avatar.className = "dv-notification-avatar";
+ avatar.src = image;
+ avatar.alt = name;
+
+ avatar.onerror = function() {
+     this.src = "/static/images/logo.jpeg";
+ };
+
+ const content = document.createElement("div");
+ content.className = "dv-notification-content";
+
+ const top = document.createElement("div");
+ top.className = "dv-notification-top";
+
+ const title = document.createElement("span");
+ title.className = "dv-notification-title";
+ title.innerText = "💬 New message";
+
+ const time = document.createElement("span");
+ time.className = "dv-notification-time";
+ time.innerText = "Just now";
+
+ const sender = document.createElement("div");
+ sender.className = "dv-notification-name";
+ sender.innerText = name;
+
+ const preview = document.createElement("div");
+ preview.className = "dv-notification-message";
+ preview.innerText = message;
+
+ const closeButton = document.createElement("button");
+ closeButton.className = "dv-notification-close";
+ closeButton.type = "button";
+ closeButton.innerText = "×";
+ closeButton.setAttribute("aria-label", "Dismiss notification");
+
+ top.append(title, time);
+
+ content.append(
+     top,
+     sender,
+     preview
+ );
+
+ toast.append(
+     avatar,
+     content,
+     closeButton
+ );
+
+ notificationContainer.replaceChildren(toast);
+
+ function dismissNotification() {
+
+     if (notificationTimer) {
+         clearTimeout(notificationTimer);
+         notificationTimer = null;
+     }
+
+     toast.classList.add("leaving");
+
+     setTimeout(() => {
+
+         toast.remove();
+
+         notificationTimer = setTimeout(
+             showNextNotification,
+             900
+         );
+
+     }, 300);
+
+ }
+
+ closeButton.addEventListener(
+     "click",
+     function(event) {
+
+         event.stopPropagation();
+         dismissNotification();
+
+     }
+ );
+
+ toast.addEventListener("click", function() {
+
+     if (!profileId) return;
+
+     if (notificationTimer) {
+         clearTimeout(notificationTimer);
+     }
+
+     notificationQueue = [];
+
+     window.location.href =
+         "/chat/" + encodeURIComponent(profileId);
+
+ });
+
+ // Automatically dismiss after 4 seconds
+ notificationTimer = setTimeout(
+     dismissNotification,
+     4000
+ );
+
+}
+
+//Start notifications after Home appears
+if (notificationQueue.length > 0) {
+
+ setTimeout(
+     showNextNotification,
+     1000
+ );
+
+}
 
 </script>
 

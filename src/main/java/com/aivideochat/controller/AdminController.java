@@ -52,8 +52,8 @@ public class AdminController {
     // =========================
     @PostMapping("/login")
     public String adminLogin(
-            @RequestParam String username,
-            @RequestParam String password,
+    		@RequestParam("username") String username,
+    		@RequestParam("password") String password,
             HttpSession session,
             Model model) {
 
@@ -118,8 +118,8 @@ public class AdminController {
     // =========================
     @PostMapping("/settings/upi")
     public String updateUpiSettings(
-            @RequestParam String upiId,
-            @RequestParam(required = false) String payeeName,
+    		@RequestParam("upiId") String upiId,
+    		@RequestParam(value = "payeeName", required = false) String payeeName,
             @RequestParam(value = "autoApprove", defaultValue = "false") boolean autoApprove,
             HttpSession session) {
 
@@ -187,7 +187,7 @@ public class AdminController {
     // =========================
     @PostMapping("/users/delete/{id}")
     public String deleteUser(
-            @PathVariable Long id,
+    		@PathVariable("id") Long id,
             HttpSession session) {
 
         if (!isAdmin(session)) {
@@ -206,7 +206,7 @@ public class AdminController {
     // =========================
     @GetMapping("/users/{id}")
     public String userDetails(
-            @PathVariable Long id,
+    		@PathVariable("id") Long id,
             HttpSession session,
             Model model) {
 
@@ -293,7 +293,7 @@ public class AdminController {
     // =========================
     @PostMapping("/payments/approve/{id}")
     public String approvePayment(
-            @PathVariable Long id,
+    		@PathVariable("id") Long id,
             HttpSession session) {
 
         if (!isAdmin(session)) {

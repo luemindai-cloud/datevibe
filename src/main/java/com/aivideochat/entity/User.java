@@ -19,6 +19,9 @@ public class User {
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
+    
+    @Column(name = "last_active_at")
+    private LocalDateTime lastActiveAt;
 
     public User() {
     }
@@ -28,6 +31,7 @@ public class User {
         this.age = age;
         this.coins = 0;
         this.createdAt = LocalDateTime.now();
+        
     }
 
     public Long getId() {
@@ -64,5 +68,13 @@ public class User {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+    
+    public LocalDateTime getLastActiveAt() {
+        return lastActiveAt;
+    }
+
+    public void setLastActiveAt(LocalDateTime lastActiveAt) {
+        this.lastActiveAt = lastActiveAt;
     }
 }

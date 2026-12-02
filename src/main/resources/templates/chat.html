@@ -460,25 +460,15 @@
       id="messages"
       th:attr="data-profile-id=${profile.id}">
 
-
-    <div class="message ai-message">
-
-        Hey! 😊
-        I'm really happy to see you here.
-
+    <div th:each="chat : ${chatHistory}"
+         class="message"
+         th:classappend="${chat.sender == 'USER'} ? ' user-message' : ' ai-message'"
+         th:text="${chat.message}">
     </div>
 
-
-    <span th:text="|I'm ${profile.name}. What would you like to talk about? 💗|"></span>
-
-
-    <div class="message typing"
-         id="typing">
-
+    <div class="message typing" id="typing">
         typing...
-
     </div>
-
 
 </main>
 
@@ -522,7 +512,7 @@
 
     const profileId =
         messages.dataset.profileId;
-
+    
 
     // =========================
     // 🪙 UPDATE COIN DISPLAY
@@ -873,6 +863,72 @@
     // =========================
 
     loadCoinBalance();
+    
+ // =================================
+ // DATEVIBE ACTIVE USER HEARTBEAT
+ // =================================
+
+ let dateVibeHeartbeatTimer = null;
+ let heartbeatInProgress = false;
+
+ async function sendDateVibeHeartbeat() {
+
+     if (
+         document.visibilityState !== "visible" ||
+         heartbeatInProgress
+     ) {
+         return;
+     }
+
+     heartbeatInProgress = true;
+
+     try {
+
+         const response = await fetch("/api/user/heartbeat", {
+             method: "POST",
+             credentials: "same-origin"
+         });
+
+         if (!response.ok) {
+             console.warn("Heartbeat failed:", response.status);
+             return;
+         }
+
+         const data = await response.json();
+
+         if (!data.loggedIn && dateVibeHeartbeatTimer !== null) {
+             clearInterval(dateVibeHeartbeatTimer);
+             dateVibeHeartbeatTimer = null;
+         }
+
+     } catch (error) {
+
+         console.error("DateVibe heartbeat error:", error);
+
+     } finally {
+
+         heartbeatInProgress = false;
+
+     }
+ }
+
+ // Send immediately
+ sendDateVibeHeartbeat();
+
+ // Repeat every 30 seconds
+ dateVibeHeartbeatTimer = setInterval(
+     sendDateVibeHeartbeat,
+     30000
+ );
+
+ // Update when the user returns to the page
+ document.addEventListener("visibilitychange", function () {
+
+     if (document.visibilityState === "visible") {
+         sendDateVibeHeartbeat();
+     }
+
+ });
 
 </script>
 
