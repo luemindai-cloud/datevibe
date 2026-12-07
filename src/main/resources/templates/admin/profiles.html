@@ -8,6 +8,12 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+
+    <meta http-equiv="Pragma" content="no-cache">
+
+    <meta http-equiv="Expires" content="0">
+
     <title> Profiles - Deedi Admin</title>
 
     <style>
@@ -117,6 +123,59 @@
             gap: 25px;
             flex: 1;
             align-content: start;
+        }
+
+        @media (max-width: 768px) {
+            .profiles {
+                grid-template-columns:
+                    repeat(
+                        auto-fill,
+                        minmax(180px, 1fr)
+                    );
+                gap: 15px;
+            }
+
+            .container {
+                padding: 20px;
+                height: calc(100vh - 70px);
+            }
+
+            .top {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .add-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .profile-image {
+                height: 150px;
+            }
+
+            .profile-card {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profiles {
+                grid-template-columns: 1fr;
+            }
+
+            .title {
+                font-size: 20px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .top h2 {
+                font-size: 18px;
+            }
         }
 
         .profile-card {
