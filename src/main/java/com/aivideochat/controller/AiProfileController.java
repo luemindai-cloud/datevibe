@@ -167,6 +167,107 @@ public class AiProfileController {
     }
 
     // =====================================================
+    // ADMIN - EDIT PROFILE PAGE
+    // =====================================================
+    @GetMapping("/admin/profiles/edit/{id}")
+    public String showEditProfilePage(
+            @PathVariable("id") Long id,
+            HttpSession session,
+            Model model) {
+
+        if (!isAdmin(session)) {
+            return "redirect:/admin/login";
+        }
+
+        AiProfile profile = aiProfileRepository.findById(id).orElse(null);
+        if (profile == null) {
+            return "redirect:/admin/profiles";
+        }
+
+        model.addAttribute("profile", profile);
+        return "admin/edit-profile";
+    }
+
+    // =====================================================
+    // ADMIN - UPDATE PROFILE WITH IMAGE + VIDEO
+    // =====================================================
+    @PostMapping("/admin/profiles/edit/{id}")
+    public String editProfile(
+            @PathVariable("id") Long id,
+            @RequestParam("name") String name,
+            @RequestParam("age") int age,
+            @RequestParam("description") String description,
+            @RequestParam("personality") String personality,
+            @RequestParam(value = "profileImage", required = false) MultipartFile profileImage,
+            @RequestParam(value = "videoFile", required = false) MultipartFile videoFile,
+            @RequestParam(value = "online", defaultValue = "false") boolean online,
+            HttpSession session,
+            Model model) {
+
+        if (!isAdmin(session)) {
+            return "redirect:/admin/login";
+        }
+
+        AiProfile profile = aiProfileRepository.findById(id).orElse(null);
+        if (profile == null) {
+            return "redirect:/admin/profiles";
+        }
+
+        try {
+            Files.createDirectories(imageUploadPath);
+            Files.createDirectories(videoUploadPath);
+
+            // Update basic info
+            profile.setName(name);
+            profile.setAge(age);
+            profile.setDescription(description);
+            profile.setPersonality(personality);
+            profile.setOnline(online);
+
+            // Update image if provided
+            if (profileImage != null && !profileImage.isEmpty()) {
+                String imageExtension = getExtension(profileImage.getOriginalFilename());
+                String imageFileName = UUID.randomUUID() + imageExtension;
+                Path imagePath = imageUploadPath.resolve(imageFileName);
+
+                Files.copy(
+                        profileImage.getInputStream(),
+                        imagePath,
+                        StandardCopyOption.REPLACE_EXISTING
+                );
+
+                profile.setProfileImage(imageFileName);
+            }
+
+            // Update video if provided
+            if (videoFile != null && !videoFile.isEmpty()) {
+                String videoExtension = getExtension(videoFile.getOriginalFilename());
+                String videoFileName = UUID.randomUUID() + videoExtension;
+                Path videoPath = videoUploadPath.resolve(videoFileName);
+
+                Files.copy(
+                        videoFile.getInputStream(),
+                        videoPath,
+                        StandardCopyOption.REPLACE_EXISTING
+                );
+
+                profile.setVideoFile(videoFileName);
+            }
+
+            // Save updated profile
+            aiProfileRepository.save(profile);
+
+            return "redirect:/admin/profiles";
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            model.addAttribute("error", "File upload failed. Please try again.");
+            model.addAttribute("profile", profile);
+            return "admin/edit-profile";
+        }
+    }
+
+    // =====================================================
     // ADMIN - DELETE AI PROFILE
     // =====================================================
     @PostMapping("/admin/profiles/delete/{id}")

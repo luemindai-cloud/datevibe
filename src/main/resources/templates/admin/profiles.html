@@ -297,6 +297,14 @@
                 ● Offline
             </p>
             
+            <a
+                th:href="@{'/admin/profiles/edit/' + ${profile.id}}"
+                style="display: block; text-align: center; padding: 12px; margin-top: 15px; border-radius: 12px; background: linear-gradient(135deg, #4fa3ff, #8bcaff); color: white; text-decoration: none; font-weight: bold; font-size: 14px; transition: 0.2s;"
+                onmouseover="this.style.transform='translateY(-2px)'"
+                onmouseout="this.style.transform='translateY(0)'">
+                ✏️ Edit Profile
+            </a>
+            
             <form
     th:action="@{'/admin/profiles/delete/' + ${profile.id}}"
     method="post"
